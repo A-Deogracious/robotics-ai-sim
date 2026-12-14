@@ -1,7 +1,13 @@
 services:
   sim:
-    image: ${ROS_IMAGE}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.sim
+    image: robotics-sim:local
     container_name: sim
+    ports:
+      - "6080:6080"
+    shm_size: "1gb"
     env_file: .env
     volumes:
       - ./scripts:/scripts
