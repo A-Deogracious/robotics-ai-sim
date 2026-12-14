@@ -6,3 +6,14 @@ services:
     volumes:
       - ./scripts:/scripts
     command: /scripts/start_sim.sh
+  agent1:
+    image: ${ROS_IMAGE}
+    container_name: agent1
+    env_file: .env
+    environment:
+      - ROBOT=robot1
+    volumes:
+      - ./agents:/agents
+    depends_on:
+      - sim
+    command: bash -c "source /opt/ros/jazzy/setup.bash && sleep 12 && python3 /agents/circle_agent.py"
