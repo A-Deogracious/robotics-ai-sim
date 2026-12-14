@@ -1,0 +1,8 @@
+services:
+  sim:
+    image: ${ROS_IMAGE}
+    container_name: sim
+    env_file: .env
+    volumes:
+      - ./scripts:/scripts
+    command: /scripts/start_sim.sh
