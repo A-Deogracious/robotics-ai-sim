@@ -34,3 +34,21 @@ services:
     depends_on:
       - sim
     command: bash -c "source /opt/ros/jazzy/setup.bash && sleep 12 && python3 /agents/square_agent.py"
+  robot3:
+    image: ${ROS_IMAGE}
+    container_name: robot3
+    env_file: .env
+    volumes:
+      - ./standin_robot:/standin
+    command: bash -c "source /opt/ros/jazzy/setup.bash && python3 /standin/standin_robot.py"
+  agent3:
+    image: ${ROS_IMAGE}
+    container_name: agent3
+    env_file: .env
+    environment:
+      - ROBOT=robot3
+    volumes:
+      - ./agents:/agents
+    depends_on:
+      - robot3
+    command: bash -c "source /opt/ros/jazzy/setup.bash && sleep 5 && python3 /agents/circle_agent.py"
